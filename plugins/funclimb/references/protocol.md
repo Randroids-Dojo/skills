@@ -76,6 +76,6 @@ Validation scenarios are visible robustness checks, not hidden test data. A true
 
 ## T3 subscription execution
 
-The `execution` contract declares `transport=t3-code`, `billing=existing-subscriptions`, `allowApiFallback=false`, an implementer and exactly matching fresh-read-only reviewers. Provider ids must match the council; the default is `claudeAgent` and `codex` with two votes required. Models must exist on the selected T3 host. Validation checks this declared contract, not actual billing or task dispatch.
+The `execution` contract declares `transport=t3-code`, `billing=existing-subscriptions`, `allowApiFallback=false`, an implementer and exactly matching fresh-read-only reviewers. Provider ids must match the council; the default is `claudeAgent`, `codex` and `antigravity` (Gemini 4 Neon) with two votes required. Models must exist on the selected T3 host. T3 may not list Antigravity's models; `agy models` on that host shows the ids its account can run, such as `gemini-4-neon-high`. Validation checks this declared contract, not actual billing or task dispatch.
 
 `costUsd` and `estimatedCostUsd` mean incremental charges, not the API-equivalent value of included subscription inference. Optional `report.usage` can keep tokens, quota readings or an `apiEquivalentCostUsd` estimate without debiting the paid-spending budget. Respect plan quotas and pause and resume, without new purchases or credential copying. Local authentication is not the state of every T3 machine.
