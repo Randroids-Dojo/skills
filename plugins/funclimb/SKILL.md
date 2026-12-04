@@ -1,6 +1,6 @@
 ---
 name: funclimb
-description: Run bounded, evidence-grounded FunClimb improvement experiments on a game project, preserving its identity and using an independent Claude and Codex council. Use when asked to find the fun, hill climb game quality, or run FunClimb.
+description: Run bounded, evidence-grounded FunClimb improvement experiments on a game project, preserving its identity and using an independent Claude, Codex and Gemini council. Use when asked to find the fun, hill climb game quality, or run FunClimb.
 ---
 
 # FunClimb
@@ -28,7 +28,7 @@ The default acceptance authority is the council. Resolve and freeze its actual p
 ## Prepare a campaign
 
 1. Infer the intended experience from the user's request and game contract. Ask only for material missing scope or resources. Identify one concrete player experience to improve and record the authorized time, experiment, no-gain and spending limits. Do not carry a stopped campaign's budget into a new run.
-2. Start from `assets/campaign.template.json` and replace every game, source, scenario, host, model and budget field with values for this run. Set schemaVersion=2, mode=real, an explicit council acceptance policy, immutable baseline build id, checks, metrics and scenarios. The user's default is existing Claude Code and Codex subscriptions through T3 Code, both voting reviewers required, no third provider or API fallback. Claude may implement, but its reviewer gets a fresh read-only context. costUsd means incremental billed spend; API-equivalent token value belongs separately in usage. Respect plan quotas and pause/resume instead of buying more inference or changing accounts.
+2. Start from `assets/campaign.template.json` and replace every game, source, scenario, host, model and budget field with values for this run. Set schemaVersion=2, mode=real, an explicit council acceptance policy, immutable baseline build id, checks, metrics and scenarios. The user's default is existing Claude Code, Codex and Antigravity (Gemini 4 Neon) subscriptions through T3 Code: all three reviewers must vote, two candidate votes promote, and there is no other provider or API fallback. Claude may implement, but its reviewer gets a fresh read-only context. costUsd means incremental billed spend; API-equivalent token value belongs separately in usage. Respect plan quotas and pause/resume instead of buying more inference or changing accounts.
 3. Include development and fresh validation situations. These are public scenario coverage, not a secret holdout. Reserve additional human tasks or content outside agent context for a real holdout later.
 4. Preflight on the baseline before freezing. A frozen contract cannot be repaired in place, so every miss here costs a new campaign. The pilot needed four contract versions and still could not promote its candidate.
    - Play every scenario on the baseline under the exact fixture for at least minTrials seeds, export a baseline-only report and run `funclimb.mjs preflight <config.json> <baseline-report.json>`. Fix the scenarios, checks or harness until it passes. Each step must be reachable in the shipped UI and each check must be passable in that environment. Pilot: scenarios asked for fights only a headless bench could run, and a save check could not pass with storage off.
