@@ -1,0 +1,6 @@
+{
+  "name": "computer-cleanup",
+  "description": "Free disk space on Windows and macOS with verified backups, protected active work, and optional private multi-machine profiles.",
+  "version": "1.0.0",
+  "author": { "name": "Randroids Dojo" }
+}

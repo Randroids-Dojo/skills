@@ -1,0 +1,4 @@
+interface:
+  display_name: "Computer cleanup"
+  short_description: "Free disk space with verified recoverable backups"
+  default_prompt: "Use $computer-cleanup to free space on this computer while preserving important work and verifying any needed backups."

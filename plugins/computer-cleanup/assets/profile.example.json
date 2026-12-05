@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "workspace_roots": [],
+  "protected_paths": [],
+  "protected_apps": [],
+  "inactive_days": 60,
+  "target_free_gib": null,
+  "backup_destinations": {},
+  "default_backup_destination": null,
+  "pull_before_run": false
+}
