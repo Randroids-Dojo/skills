@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "plugins/computer-cleanup/scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -120,6 +121,29 @@ class Profiles(Fixtures):
 
 
 class Backups(Fixtures):
+    def test_portable_names_reject_case_and_unicode_aliases(self):
+        for first, second in (("A.zip", "a.zip"), ("caf\u00e9.zip", "cafe\u0301.zip")):
+            with self.subTest(names=(first, second)):
+                one = self.root / "one" / first
+                two = self.root / "two" / second
+                one.parent.mkdir(exist_ok=True)
+                two.parent.mkdir(exist_ok=True)
+                one.write_bytes(b"original one")
+                two.write_bytes(b"original two")
+                output = self.root / "invalid-manifest.json"
+                with self.assertRaises(backup.BackupError):
+                    backup.record([one, two], output)
+                self.assertFalse(output.exists())
+                self.put(output, {"version": 1, "artifacts": [backup.digest(one), backup.digest(two)], "assemblies": []})
+                with self.assertRaises(backup.BackupError):
+                    backup.load_manifest(output)
+                output.unlink()
+        distinct = self.root / "two" / "B.zip"
+        distinct.write_bytes(b"different")
+        output = self.root / "valid-manifest.json"
+        backup.record([self.root / "one/A.zip", distinct], output)
+        self.assertEqual(len(backup.load_manifest(output)["artifacts"]), 2)
+
     def parts(self, size=2 * 1024 * 1024 + 17):
         source = self.root / "archive.bin"
         source.write_bytes((bytes(range(256)) * (size // 256 + 1))[:size])
@@ -202,6 +226,47 @@ class Backups(Fixtures):
 
 
 class Inventory(Fixtures):
+    def test_directory_open_or_iteration_error_does_not_drop_readable_siblings(self):
+        for failure in ("open", "iteration"):
+            with self.subTest(failure=failure):
+                folder = self.root / failure
+                good = folder / "good"
+                bad = folder / "bad"
+                good.mkdir(parents=True)
+                bad.mkdir()
+                (good / "keep").write_bytes(b"data")
+                scandir = os.scandir
+
+                def failing_scan(path):
+                    if Path(path) == bad:
+                        if failure == "open":
+                            raise PermissionError("fixture directory inaccessible")
+                        class BrokenIterator:
+                            def __enter__(self):
+                                return self
+                            def __exit__(self, *args):
+                                return False
+                            def __iter__(self):
+                                raise OSError("fixture iteration error")
+                        return BrokenIterator()
+                    if Path(path) == folder:
+                        # Queue good first so LIFO visits the failing directory first.
+                        with scandir(path) as entries:
+                            ordered = sorted(entries, key=lambda entry: entry.name, reverse=True)
+                        class OrderedEntries:
+                            def __enter__(self):
+                                return iter(ordered)
+                            def __exit__(self, *args):
+                                return False
+                        return OrderedEntries()
+                    return scandir(path)
+
+                with mock.patch.object(inventory.os, "scandir", side_effect=failing_scan):
+                    result = inventory.scan([folder])
+                self.assertFalse(result["complete"])
+                self.assertEqual(result["errors"], 1)
+                self.assertEqual((result["files"], result["logical_bytes"]), (1, 4))
+
     def populate(self):
         folder = self.root / "scan"
         (folder / "child").mkdir(parents=True)

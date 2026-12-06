@@ -44,40 +44,43 @@ def scan(roots: list[Path], *, max_files: int = 200000, max_seconds: float = 60)
                     result.update(complete=False, stop_reason="file or time limit")
                     return finish(result, groups, started)
                 directory = pending.pop()
-                with os.scandir(directory) as entries:
-                    for entry in entries:
-                        if result["files"] >= max_files or time.monotonic() - started >= max_seconds:
-                            result.update(complete=False, stop_reason="file or time limit")
-                            return finish(result, groups, started)
-                        try:
-                            # Windows DirEntry metadata may omit st_dev/st_ino;
-                            # use the same stat API as the root for mount/identity checks.
-                            item = os.lstat(entry.path)
-                            if stat.S_ISLNK(item.st_mode) or getattr(item, "st_file_attributes", 0) & 0x400:
-                                result["skipped_links"] += 1
-                                continue
-                            if item.st_dev != info.st_dev:
-                                result["skipped_mounts"] += 1
-                                continue
-                            path = Path(entry.path)
-                            if stat.S_ISDIR(item.st_mode):
-                                pending.append(path)
-                            elif stat.S_ISREG(item.st_mode):
-                                relative = path.relative_to(root)
-                                key = str(root / relative.parts[0]) if len(relative.parts) > 1 else str(root)
-                                group = groups.setdefault(key, {"path": key, "files": 0, "logical_bytes": 0})
-                                group["files"] += 1
-                                group["logical_bytes"] += item.st_size
-                                result["files"] += 1
-                                result["logical_bytes"] += item.st_size
-                                identity = (item.st_dev, item.st_ino) if item.st_ino else (str(path),)
-                                if identity not in identities:
-                                    identities.add(identity)
-                                    result["unique_file_bytes"] += item.st_size
-                            else:
-                                result["skipped_special"] += 1
-                        except OSError:
-                            result["errors"] += 1
+                try:
+                    with os.scandir(directory) as entries:
+                        for entry in entries:
+                            if result["files"] >= max_files or time.monotonic() - started >= max_seconds:
+                                result.update(complete=False, stop_reason="file or time limit")
+                                return finish(result, groups, started)
+                            try:
+                                # Windows DirEntry metadata may omit st_dev/st_ino;
+                                # use the same stat API as the root for mount/identity checks.
+                                item = os.lstat(entry.path)
+                                if stat.S_ISLNK(item.st_mode) or getattr(item, "st_file_attributes", 0) & 0x400:
+                                    result["skipped_links"] += 1
+                                    continue
+                                if item.st_dev != info.st_dev:
+                                    result["skipped_mounts"] += 1
+                                    continue
+                                path = Path(entry.path)
+                                if stat.S_ISDIR(item.st_mode):
+                                    pending.append(path)
+                                elif stat.S_ISREG(item.st_mode):
+                                    relative = path.relative_to(root)
+                                    key = str(root / relative.parts[0]) if len(relative.parts) > 1 else str(root)
+                                    group = groups.setdefault(key, {"path": key, "files": 0, "logical_bytes": 0})
+                                    group["files"] += 1
+                                    group["logical_bytes"] += item.st_size
+                                    result["files"] += 1
+                                    result["logical_bytes"] += item.st_size
+                                    identity = (item.st_dev, item.st_ino) if item.st_ino else (str(path),)
+                                    if identity not in identities:
+                                        identities.add(identity)
+                                        result["unique_file_bytes"] += item.st_size
+                                else:
+                                    result["skipped_special"] += 1
+                            except OSError:
+                                result["errors"] += 1
+                except OSError:
+                    result["errors"] += 1
         except OSError:
             result["errors"] += 1
     return finish(result, groups, started)

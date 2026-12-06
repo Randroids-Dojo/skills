@@ -12,6 +12,7 @@ import re
 import shutil
 import stat
 import sys
+import unicodedata
 
 from cleanup_config import ProfileError, reject_skill_output
 
@@ -30,6 +31,11 @@ def portable_name(name: str) -> str:
     if name.split(".", 1)[0].upper() in {"CON", "PRN", "AUX", "NUL", *[f"COM{i}" for i in range(1, 10)], *[f"LPT{i}" for i in range(1, 10)]}:
         raise BackupError("Reserved artifact filename")
     return name
+
+
+def filename_key(name: str) -> str:
+    """Conservatively reject case/normalization aliases across PC and Mac storage."""
+    return unicodedata.normalize("NFD", portable_name(name)).casefold()
 
 
 def regular_file(path: Path) -> os.stat_result:
@@ -65,8 +71,8 @@ def record(paths: list[Path], output: Path) -> dict:
     if not paths:
         raise BackupError("At least one artifact is required")
     entries = [digest(path) for path in paths]
-    if len({e["name"] for e in entries}) != len(entries):
-        raise BackupError("Duplicate artifact basenames")
+    if len({filename_key(e["name"]) for e in entries}) != len(entries):
+        raise BackupError("Artifact basenames collide on case-insensitive filesystems")
     data = {"version": 1, "artifacts": entries, "assemblies": []}
     write_manifest(output, data)
     return data
@@ -129,8 +135,8 @@ def load_manifest(path: Path) -> dict:
     if not isinstance(data["artifacts"], list) or not data["artifacts"] or not isinstance(data["assemblies"], list):
         raise BackupError("Manifest needs artifacts and an assembly list")
     names = [validate_entry(e)["name"] for e in data["artifacts"]]
-    if len(set(names)) != len(names):
-        raise BackupError("Duplicate artifact names")
+    if len({filename_key(name) for name in names}) != len(names):
+        raise BackupError("Artifact names collide on case-insensitive filesystems")
     assembly_names = set()
     for assembly in data["assemblies"]:
         if not isinstance(assembly, dict) or set(assembly) != {"name", "parts", "bytes", "sha256"}:
@@ -139,9 +145,10 @@ def load_manifest(path: Path) -> dict:
         parts = assembly["parts"]
         if not isinstance(parts, list) or not parts or any(not isinstance(p, str) or p not in names for p in parts) or len(set(parts)) != len(parts):
             raise BackupError("Missing or duplicate assembly parts")
-        if assembly["name"] in assembly_names:
+        assembly_key = filename_key(assembly["name"])
+        if assembly_key in assembly_names:
             raise BackupError("Duplicate assembly names")
-        assembly_names.add(assembly["name"])
+        assembly_names.add(assembly_key)
     return data
 
 
