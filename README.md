@@ -7,6 +7,7 @@ Portable Agent Skills for Codex, Claude Code, and other compatible clients. Each
 | Skill | Purpose |
 | --- | --- |
 | `blender-production` | Editable Blender assets with visual, assembly, export, and render verification |
+| `computer-cleanup` | Windows and Mac storage cleanup with verified backups and optional private multi-machine profiles |
 | `decision` | Guided decisions with concise tradeoffs and recommendations |
 | `funclimb` | Bounded game-quality experiments with comparable gameplay evidence and independent council review |
 | `godot` | Godot 4.x development, testing, automation, export, and deployment |
@@ -56,6 +57,8 @@ Codex discovers global skills from `~/.agents/skills/`. Explicit invocation uses
 $randroid-loop run five implementation iterations and commit locally
 $godot add and verify this GdUnit4 test
 ```
+
+For computer cleanup, install `computer-cleanup` and invoke `$computer-cleanup` with the desired scope. Its [private profile guide](plugins/computer-cleanup/references/private-profiles.md) covers shared preferences and per-machine settings in a separate private repository. Personal settings never belong on a branch of this public repository; credentials remain in existing secure storage.
 
 ## Install for Claude Code
 

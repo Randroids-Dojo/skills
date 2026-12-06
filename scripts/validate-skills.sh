@@ -8,6 +8,7 @@ cd "$repo_dir"
 node scripts/validate-portability.mjs
 node --test tests/game-probe.test.mjs
 node --test tests/funclimb.test.mjs
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_computer_cleanup.py'
 
 while IFS= read -r -d '' script; do
   node --check "$script"

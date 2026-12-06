@@ -124,6 +124,14 @@
         "./"
       ],
       "description": "Bounded game-quality experiments with preserved baselines, comparable gameplay evidence and independent Claude/Codex council review."
+    },
+    {
+      "name": "computer-cleanup",
+      "source": "./plugins/computer-cleanup",
+      "description": "Free disk space on Windows and macOS with verified backups, protected active work, and optional private multi-machine profiles.",
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

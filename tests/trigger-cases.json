@@ -454,5 +454,31 @@
       "prompt": "Capture one VibeReview playtest and report its findings without changing the game.",
       "shouldTrigger": false
     }
+  ],
+  "computer-cleanup": [
+    {
+      "prompt": "Free storage on my Windows PC; keep my important work backed up in GitHub or Drive.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Archive old Mac projects, verify the backups, and remove the local copies.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Do more cleanup on this computer using my private machine preferences.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Remove unused imports and dead code from this Python project.",
+      "shouldTrigger": false
+    },
+    {
+      "prompt": "Delete duplicate rows from this spreadsheet.",
+      "shouldTrigger": false
+    },
+    {
+      "prompt": "Design a cloud backup service API.",
+      "shouldTrigger": false
+    }
   ]
 }
