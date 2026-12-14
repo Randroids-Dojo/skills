@@ -10,6 +10,17 @@ Use a repeatable initial state and a no-input/control trial where causality is u
 
 For changed controls or feedback, exercise the applicable edges: release/cancel, rejected input, rapid repeat, overlap, focus loss, pause/resume, and affected accessibility modes. Do not turn every small edit into every possible test. Run focused checks during iteration and the project's required gates at delivery.
 
+## Changed HUD controls and interactive lessons
+
+Check that the cue, the input target and the game's response agree. Choose cases that exercise the change.
+
+- On a fresh start, follow the cue, miss deliberately, then recover. Verify that the intended action dismisses the cue. Start again with the lesson complete and check that it stays hidden.
+- Exercise the whole gesture. For a slider, drag through an intermediate value to both limits and release. A tap can work even when a page or game handler cancels movement.
+- Keep one thumb down while using a second control if play depends on simultaneous input. Repeat on a mirrored layout when supported. Check the screen edges, safe areas and the region obscured by the thumb.
+- Switch input methods during a prompt. Check the live binding, focus order and activation, including any symbol that doubles as a state indicator. Verify that a timing cue still works with reduced motion or sound off.
+- Test each layer independently. A hidden button name can pass a text assertion while the visible symbol is missing or clipped. Check the accessible name, the visible face and its bounds, hit testing and the resulting state change. A successful scripted tap cannot establish that a new player understood the symbol.
+- For a web game, repeat the tightest layout in another supported browser engine when possible. Check the artwork inside its frame. A nested SVG can have the right outer dimensions while its drawing lands outside the badge. Record the engine and viewport separately from any physical device tests.
+
 ## Optional browser observations
 
 ```bash

@@ -10,7 +10,7 @@ Improve an existing design by finding concrete generic-design tells, fixing thei
 ## Select the review surface
 
 - For interfaces and copy, read [references/rules.md](references/rules.md). Treat its examples as diagnostic prompts, not automatic bans on colors, fonts, or components.
-- For games, worlds, and 3D assets, read [references/game-assets.md](references/game-assets.md). Use actual game captures or model renders; website styling rules do not judge a car or a landscape. Use the relevant engine or modeling skill for implementation.
+- For game menus, HUDs, worlds, and 3D assets, read [references/game-assets.md](references/game-assets.md). Use actual game captures or model renders. Use the relevant engine or modeling skill for implementation.
 - If the missing piece is player agency or a playable loop, use `randroid-game-feel` when available. Decorative polish cannot supply that functionality.
 
 ## Workflow
