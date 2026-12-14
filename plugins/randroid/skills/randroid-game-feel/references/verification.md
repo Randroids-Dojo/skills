@@ -19,6 +19,7 @@ Check that the cue, the input target and the game's response agree. Choose cases
 - Keep one thumb down while using a second control if play depends on simultaneous input. Repeat on a mirrored layout when supported. Check the screen edges, safe areas and the region obscured by the thumb.
 - Switch input methods during a prompt. Check the live binding, focus order and activation, including any symbol that doubles as a state indicator. Verify that a timing cue still works with reduced motion or sound off.
 - Test each layer independently. A hidden button name can pass a text assertion while the visible symbol is missing or clipped. Check the accessible name, the visible face and its bounds, hit testing and the resulting state change. A successful scripted tap cannot establish that a new player understood the symbol.
+- For a web game, repeat the tightest layout in another supported browser engine when possible. Check the artwork inside its frame. A nested SVG can have the right outer dimensions while its drawing lands outside the badge. Record the engine and viewport separately from any physical device tests.
 
 ## Optional browser observations
 
