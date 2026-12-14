@@ -29,7 +29,7 @@ Pause on the actual frame and ask what the player needs to do, what changed, and
 - Give the main action a recognizable shape and a clear pressed state. A row of identical icon tiles can be just as hard to scan as a stack of text buttons.
 - Put state on the object it belongs to. A calendar can show today's date and a completion stamp. A locked event can show one shared unlock condition. Use the same game state for the picture, accessible name and action.
 - Teach an unfamiliar symbol at first use, beside the actual control, with its real input and feedback. Keep a short caption if a player could reasonably mistake the action. Preserve names for speech and assistive input when the visible words go away.
-- Compare a fresh start with a populated save at play size. Check the busiest state with progress, badges and long values present. Removing words is a win only if the choice and its consequences are still legible.
+- Compare a fresh start with a populated save at play size. Check the busiest state with progress, badges and long values present. A button can fit the screen while its badge covers the label or the second line. Check those bounds separately.
 
 ## Prevent refinement from becoming a loop
 
