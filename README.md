@@ -7,8 +7,10 @@ Portable Agent Skills for Codex, Claude Code, and other compatible clients. Each
 | Skill | Purpose |
 | --- | --- |
 | `blender-production` | Editable Blender assets with visual, assembly, export, and render verification |
+| `catch-up` | Get back into an old thread: drop and clean up obsolete work, or bring it up to date and sum it up (adapted from Theo's tstack) |
 | `computer-cleanup` | Windows and Mac storage cleanup with verified backups and optional private multi-machine profiles |
 | `decision` | Guided decisions with concise tradeoffs and recommendations |
+| `file-pr` | Short pull requests that lead with the problem and show how the change was proven (adapted from Theo's tstack) |
 | `funclimb` | Bounded game-quality experiments with comparable gameplay evidence and independent council review |
 | `godot` | Godot 4.x development, testing, automation, export, and deployment |
 | `present` | Build clear decks, documents, and interactive HTML pitches using research, useful visuals, and inspectable evidence |

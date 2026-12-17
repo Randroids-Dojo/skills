@@ -132,6 +132,22 @@
       "skills": [
         "./"
       ]
+    },
+    {
+      "name": "catch-up",
+      "source": "./plugins/catch-up",
+      "description": "Get back into an old thread: drop and clean up obsolete work, or bring it up to date and sum it up in four short lines.",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "file-pr",
+      "source": "./plugins/file-pr",
+      "description": "Write and open a short pull request that leads with the problem, with a verification section and no change inventory.",
+      "skills": [
+        "./"
+      ]
     }
   ]
 }

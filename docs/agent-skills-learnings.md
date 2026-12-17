@@ -112,3 +112,29 @@ This repository stores routing fixtures in `tests/trigger-cases.json`. They are 
 - Positive and negative trigger fixtures cover adjacent skills.
 - Structural validation passes locally and in CI.
 - Representative workflows have been exercised in fresh Codex and Claude Code sessions before claiming behavioral parity.
+
+## Lessons from Theo's tstack (2026-12-17)
+
+Sources:
+- Theo Browne's video [My New Favorite Skill Is Effortless](https://youtu.be/oOSVfJ3PUIs) (2026-12-17).
+- His MIT-licensed skills at [t3dotgg/tstack](https://github.com/t3dotgg/tstack).
+
+`catch-up` and `file-pr` in this repository are adapted from tstack. His closing advice applies to all of this: take the lessons, not the markdown files.
+
+- **Instructions files hold preferences; skills hold workflows.** `CLAUDE.md` and `AGENTS.md` work like global environment variables: short standing preferences and guards that always apply. A skill works like a script that runs only when you want that job done. A workflow written into an instructions file runs in every session, wanted or not.
+- **A prompt you keep typing is a skill.** Theo kept asking threads why they existed, what had changed and what he should do now. He wrote that down once as `catch-up`.
+- **Let the model call skills.** Name the trigger phrase in the description, for example: "Trigger this if the user says 'catch up'". Then the skill does not fire by accident, yet the model still picks it up from plain speech and can combine it with other skills. Slash-only invocation passes the user's words in a second time as an argument, and in most harnesses it stops skills from stacking.
+- **Say what the request authorizes, and what it never does.** Open with one sentence of purpose, then draw the line. State which outward actions the trigger phrase allows, such as closing the thread's own PR or rebasing its own branch. State which it never allows, such as merging or touching someone else's work.
+- **Decide from evidence, with a safe default.** Give the skill an explicit fork (DROP or CONTINUE; MODERNIZE, REWORK or CLOSE), the checks that choose a branch, and the branch to take when the call is borderline.
+- **Clean up by recorded handle only.** Stop processes, jobs and branches by the ID the thread recorded, never by port, process name or pattern. Agents that "clean up dev servers" by pattern have killed the real app.
+- **End with a fixed report the user can scan in 15 seconds.** Catch-up's four labels replace commit logs and diff narration: what this is, where it's at, what's left, next step.
+- **Work that does not need the user should vanish.** A good drop path closes, hands off, cleans up and settles the thread, so the user never sees it again. Protecting attention is the point.
+- **Keep personal settings out of shared skills.** Put choices such as which models sit on a review council in `CLAUDE.md` or `AGENTS.md`, so a skill update does not lose them.
+
+**Adapted, not copied.** tstack's `file-pr` and `leaving-pr-comments` sign PRs and comments with the model's name. Here, `file-pr` follows the user's instructions file on attribution instead.
+
+**Not added:**
+- `council`, `sol-loop`, `full-send` and `full-stop` overlap review and release loops this setup already runs.
+- `babysit-pr` overlaps T3 Code's PR watch.
+- `catch-up` already carries the modernize steps.
+- `randroid-address-pr-comments` covers review replies.

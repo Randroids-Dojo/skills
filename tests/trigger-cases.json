@@ -480,5 +480,41 @@
       "prompt": "Design a cloud backup service API.",
       "shouldTrigger": false
     }
+  ],
+  "catch-up": [
+    {
+      "prompt": "catch up",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "It's been a few days on this one. Catch me up.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Summarize this meeting transcript for me.",
+      "shouldTrigger": false
+    },
+    {
+      "prompt": "Rebase my PR onto main and fix the conflicts.",
+      "shouldTrigger": false
+    }
+  ],
+  "file-pr": [
+    {
+      "prompt": "File a PR for this branch.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Open a pull request with these changes and a short description.",
+      "shouldTrigger": true
+    },
+    {
+      "prompt": "Address the review comments on PR 42.",
+      "shouldTrigger": false
+    },
+    {
+      "prompt": "Write a commit message for the staged changes.",
+      "shouldTrigger": false
+    }
   ]
 }

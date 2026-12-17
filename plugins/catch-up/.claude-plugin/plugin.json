@@ -1,0 +1,9 @@
+{
+  "name": "catch-up",
+  "description": "Get back into an old thread: drop and clean up obsolete work, or bring it up to date and sum it up in four short lines.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Randroids Dojo"
+  },
+  "license": "MIT"
+}

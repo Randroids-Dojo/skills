@@ -1,0 +1,9 @@
+{
+  "name": "file-pr",
+  "description": "Write and open a short pull request that leads with the problem, with a verification section and no change inventory.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Randroids Dojo"
+  },
+  "license": "MIT"
+}

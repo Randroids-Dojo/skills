@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Drop finished work or sum up where an old thread stands"
+  default_prompt: "Use $catch-up to catch me up on this thread."
